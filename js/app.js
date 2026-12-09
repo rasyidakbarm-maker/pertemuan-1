@@ -1,4 +1,3 @@
-// 1. Data Model UMKM Kopi Kampung (Array of Objects)
 const daftarProduk = [
   {
     id: 1,
@@ -38,13 +37,10 @@ const daftarProduk = [
   }
 ];
 
-// 2. Function Helper: formatRupiah(nilai)
 function formatRupiah(nilai) {
   return `Rp${nilai.toLocaleString("id-ID")}`;
 }
 
-// 3. Function Helper: statusStok(stok)
-// Mengembalikan objek berisi teks label dan nama kelas CSS badge
 function statusStok(stok) {
   if (stok <= 0) {
     return {
@@ -64,16 +60,13 @@ function statusStok(stok) {
   }
 }
 
-// Variabel pelacak jumlah kartu yang dihapus dalam sesi filter aktif
 let jumlahKartuDihapus = 0;
 
 function buatElemenProduk(produk) {
-  // Buat elemen pembungkus kartu (<article class="product-card">)
   const card = document.createElement("article");
   card.classList.add("product-card");
   card.dataset.id = String(produk.id);
 
-  // Header kartu
   const header = document.createElement("div");
   header.classList.add("product-card-header");
 
@@ -90,7 +83,6 @@ function buatElemenProduk(produk) {
   titleGroup.append(cat, title);
   header.append(titleGroup);
 
-  // Label unggulan
   if (produk.isUnggulan) {
     const badgeUnggulan = document.createElement("span");
     badgeUnggulan.classList.add("badge", "badge-unggulan");
@@ -98,12 +90,10 @@ function buatElemenProduk(produk) {
     header.append(badgeUnggulan);
   }
 
-  // Deskripsi produk
   const desc = document.createElement("p");
   desc.classList.add("product-card-desc");
   desc.textContent = produk.deskripsi;
 
-  // Footer kartu (harga & status stok)
   const footer = document.createElement("div");
   footer.classList.add("product-card-footer");
 
@@ -118,7 +108,6 @@ function buatElemenProduk(produk) {
 
   footer.append(price, badgeStok);
 
-  // Bagian aksi: Latihan manipulasi DOM uji card.remove()
   const actions = document.createElement("div");
   actions.classList.add("product-card-actions");
 
@@ -128,13 +117,11 @@ function buatElemenProduk(produk) {
   btnHapus.textContent = "Hapus Kartu (Latihan DOM)";
   btnHapus.setAttribute("aria-label", `Hapus kartu ${produk.nama} dari tampilan`);
 
-  // Event listener untuk menguji method remove()
   btnHapus.addEventListener("click", () => {
-    card.remove(); // Menghapus elemen kartu dari pohon DOM
+    card.remove();
     jumlahKartuDihapus++;
     console.log(`[DOM remove()] Kartu "${produk.nama}" berhasil dihapus dari tree DOM.`);
 
-    // Perbarui teks status setelah penghapusan elemen
     const sisaKartu = document.querySelectorAll("#produk-grid .product-card");
     const statusEl = document.querySelector("#status-katalog");
     if (statusEl) {
@@ -144,13 +131,11 @@ function buatElemenProduk(produk) {
 
   actions.append(btnHapus);
 
-  // Susun elemen kartu menggunakan append()
   card.append(header, desc, footer, actions);
 
   return card;
 }
 
-//untuk elemen pesan kategori kosong
 function buatEmptyState(kategoriAktif) {
   const emptyBox = document.createElement("div");
   emptyBox.classList.add("empty-state");
@@ -173,24 +158,19 @@ function buatEmptyState(kategoriAktif) {
   return emptyBox;
 }
 
-//renderProduk(kategoriAktif) dengan querySelector & replaceChildren
 function renderProduk(kategoriAktif = "semua") {
-  // Reset penghitung kartu yang dihapus saat kategori dirender ulang
   jumlahKartuDihapus = 0;
 
   
   const grid = document.querySelector("#produk-grid");
   const statusEl = document.querySelector("#status-katalog");
 
-  // Guard clause mencegah error jika dijalankan di halaman tanpa #produk-grid
   if (!grid) return;
 
-  // Filter produk berdasarkan kategori yang dipilih
   const produkTersaring = kategoriAktif === "semua"
     ? daftarProduk
     : daftarProduk.filter((produk) => produk.kategori.toLowerCase() === kategoriAktif.toLowerCase());
 
-  // Perbarui area status produk dengan teks informatif
   if (statusEl) {
     if (kategoriAktif === "semua") {
       statusEl.textContent = `Menampilkan semua produk (${produkTersaring.length} produk)`;
@@ -199,37 +179,28 @@ function renderProduk(kategoriAktif = "semua") {
     }
   }
 
-  // Empty State: Jika kategori tidak memiliki produk
   if (produkTersaring.length === 0) {
     const emptyBox = buatEmptyState(kategoriAktif);
-    // replaceChildren membersihkan elemen lama dan menampilkan pesan kosong
     grid.replaceChildren(emptyBox);
     return;
   }
 
-  // Buat array elemen kartu dengan createElement via buatElemenProduk
   const elemenKartu = produkTersaring.map((produk) => buatElemenProduk(produk));
 
-  // replaceChildren menggambar ulang kartu tanpa risiko dobel
   grid.replaceChildren(...elemenKartu);
 }
 
-//Inisialisasi Filter Kategori (querySelectorAll, addEventListener, event.currentTarget.dataset.filter)
 function initFilterKategori() {
-  // Gunakan querySelectorAll untuk daftar tombol filter
   const filterButtons = document.querySelectorAll(".btn-filter");
   if (filterButtons.length === 0) return;
 
   filterButtons.forEach((btn) => {
     btn.addEventListener("click", (event) => {
-      // Ambil nilai kategori secara aman dari data-filter
       const kategori = event.currentTarget.dataset.filter;
 
-      // Kelola kelas tombol aktif menggunakan classList
       filterButtons.forEach((b) => b.classList.remove("is-active"));
       event.currentTarget.classList.add("is-active");
 
-      // Gambar ulang produk sesuai kategori
       renderProduk(kategori);
     });
   });
@@ -267,13 +238,11 @@ function renderKartuProdukDinamis() {
   const container = document.querySelector("#produk-dinamis");
   if (!container) return;
 
-  // Filter hanya produk unggulan untuk beranda
   const produkUnggulan = daftarProduk.filter((produk) => produk.isUnggulan);
   const kartuElemen = produkUnggulan.map((produk) => buatElemenProduk(produk));
   container.replaceChildren(...kartuElemen);
 }
 
-//Navigasi Responsif Hamburger Menu 
 function initNavToggle() {
   const toggleBtn = document.querySelector(".nav-toggle");
   const navMenu = document.querySelector("#nav-menu");
@@ -297,9 +266,7 @@ function initNavToggle() {
   });
 }
 
-// inisialisasi
 if (document.querySelector('script[src*="catalog-api"]')) {
-  // Biarkan catalog-api.js yang mengelola katalog produk via Fetch API (P13)
   initNavToggle();
 } else {
   renderProduk("semua");

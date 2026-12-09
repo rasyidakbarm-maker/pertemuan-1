@@ -1,18 +1,3 @@
-/**
- * ========================================================
- * PRAKTIKUM P12: VALIDASI FORMULIR DENGAN CONSTRAINT VALIDATION API
- * ========================================================
- * Fitur-fitur utama:
- * - Validasi formulir menggunakan browser Constraint Validation API (checkValidity, setCustomValidity, reportValidity)
- * - Sinkronisasi pesan gelembung browser dan inline error berbahasa Indonesia yang aksesibel
- * - Penanganan input spasi saja (whitespace only) secara tepat sebagai valueMissing
- * - Dukungan format nomor telepon Indonesia (^(\+62|62|0)[0-9]{9,12}$)
- * - Penanganan aksesibilitas grup radio dengan pengarahan aria-describedby & aria-invalid ke kontainer dan elemen radio
- * - Focus management: Mengarahkan fokus kursor ke input tidak valid pertama berdasarkan posisi DOM
- * - Konsistensi penyimpanan preferensi localStorage dengan key 'kopiKampung_contact_pref' (Skenario 7 & 8)
- * - Penanganan reset formulir yang membersihkan seluruh state error dan storage
- */
-
 document.addEventListener("DOMContentLoaded", () => {
   const STORAGE_KEY = "kopiKampung_contact_pref";
 
@@ -22,7 +7,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const formStatus = document.querySelector("#formStatus");
   const previewBox = document.querySelector("#previewBox");
 
-  // Helper localStorage untuk persistensi preferensi formulir
   function simpanPreferensiForm(data) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
@@ -59,7 +43,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Pulihkan preferensi tersimpan saat reload halaman (Skenario 7)
   const savedPref = bacaPreferensiForm();
   if (savedPref) {
     if (savedPref.nama && document.querySelector("#nama")) {
@@ -78,7 +61,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Daftar input kontrol berbasis field tunggal
   const singleInputs = [
     {
       id: "nama",
@@ -134,7 +116,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   ];
 
-  // Helper: Validasi elemen input tunggal menggunakan Constraint Validation API
   function validateSingleInput(config) {
     const el = document.querySelector(`#${config.id}`);
     const errorEl = document.querySelector(`#${config.id}-error`);
@@ -154,7 +135,6 @@ document.addEventListener("DOMContentLoaded", () => {
         pesanError = config.customMessage({ valueMissing: true });
       }
     } else {
-      // Input text, email, tel, textarea
       if (el.required && val.length === 0) {
         pesanError = config.customMessage({ valueMissing: true });
       } else if (el.minLength > 0 && val.length > 0 && val.length < el.minLength) {
@@ -185,7 +165,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Helper: Validasi grup radio dengan integrasi aksesibilitas pada fieldset dan tiap radio
   function validateRadioGroup(groupName, fieldsetId, errorId, errorMsg) {
     const radios = document.querySelectorAll(`input[name='${groupName}']`);
     const fieldset = document.querySelector(`#${fieldsetId}`);
@@ -217,7 +196,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Pasang event listener realtime (input, change, blur) agar pesan error reaktif
   singleInputs.forEach((config) => {
     const el = document.querySelector(`#${config.id}`);
     if (!el) return;
@@ -251,7 +229,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Event listener realtime untuk radio group (change dan saat fokus berpindah keluar / focusout)
   document.querySelectorAll("input[name='topik']").forEach((radio) => {
     radio.addEventListener("change", () => {
       document.querySelectorAll("input[name='topik']").forEach((r) => r.setCustomValidity(""));
@@ -284,11 +261,10 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Handler Submit Formulir Kontak
   contactForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    // Auto-trim input teks saat submit agar spasi di ujung terhapus bersih
+    
     singleInputs.forEach((config) => {
       const el = document.querySelector(`#${config.id}`);
       if (el && typeof el.value === "string" && el.type !== "checkbox" && el.tagName !== "SELECT") {
@@ -299,7 +275,6 @@ document.addEventListener("DOMContentLoaded", () => {
     let isFormValid = true;
     const invalidElements = [];
 
-    // 1. Validasi setiap field tunggal
     singleInputs.forEach((config) => {
       const isValid = validateSingleInput(config);
       if (!isValid) {
@@ -309,7 +284,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    // 2. Validasi grup radio topik
     const isTopikValid = validateRadioGroup(
       "topik",
       "fieldsetTopik",
@@ -322,7 +296,6 @@ document.addEventListener("DOMContentLoaded", () => {
       if (targetRadio) invalidElements.push(targetRadio);
     }
 
-    // 3. Validasi grup radio waktu kontak
     const isWaktuValid = validateRadioGroup(
       "waktuKontak",
       "fieldsetWaktu",
@@ -335,13 +308,12 @@ document.addEventListener("DOMContentLoaded", () => {
       if (targetRadio) invalidElements.push(targetRadio);
     }
 
-    // Mengurutkan elemen invalid sesuai urutan posisi DOM dalam dokumen
+
     invalidElements.sort((a, b) =>
       a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1
     );
     const firstInvalidElement = invalidElements[0] || null;
 
-    // FOCUS MANAGEMENT & reportValidity()
     if (!isFormValid) {
       if (formStatus) {
         formStatus.className = "form-status is-error";
@@ -359,7 +331,6 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // JIKA FORMULIR VALID: Tampilkan status sukses & data ringkasan ke Preview
     if (formStatus) {
       formStatus.className = "form-status is-success";
       formStatus.textContent = "Pesan Anda berhasil dikirim! Tim Kopi Kampung akan segera menghubungi Anda.";
@@ -386,7 +357,6 @@ document.addEventListener("DOMContentLoaded", () => {
       previewBox.style.display = "block";
     }
 
-    // Simpan preferensi non-sensitif ke localStorage secara konsisten (Skenario 7 & 8)
     simpanPreferensiForm({
       nama,
       paket,
@@ -395,10 +365,9 @@ document.addEventListener("DOMContentLoaded", () => {
       disimpanPada: new Date().toISOString()
     });
 
-    console.info("[P12] Formulir kontak berhasil divalidasi dan dikirim.");
+    console.info("Formulir kontak berhasil divalidasi dan dikirim.");
   });
 
-  // Handler Reset Formulir: Bersihkan semua status error, sembunyikan preview, dan hapus storage
   contactForm.addEventListener("reset", () => {
     // Bersihkan pesan error dan atribut aria-invalid
     singleInputs.forEach((config) => {
@@ -444,7 +413,7 @@ document.addEventListener("DOMContentLoaded", () => {
       document.querySelector("#previewPesan").textContent = "-";
     }
 
-    // Hapus data preferensi dari localStorage (Skenario 8)
+    
     hapusPreferensiForm();
 
     console.info("[P12] Formulir kontak direset ke kondisi awal.");

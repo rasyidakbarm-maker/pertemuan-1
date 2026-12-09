@@ -5,13 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Katalog menu dan harga lengkap Kopi Kampung Batang - Tabel daftar harga kopi hitam, cold brew, dan kopi susu." />
     <title>Katalog Produk - Kopi Kampung</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
     <link rel="stylesheet" href="css/style.css" />
     <script type="module" src="js/catalog-api.js"></script>
   </head>
 
   <body>
     <header class="site-header">
-      <a href="index.html" class="brand">Kopi Kampung</a>
+      <a href="index.html" class="brand">
+        <i class="bi bi-cup-hot-fill me-1" aria-hidden="true"></i>Kopi Kampung
+      </a>
       <button
         type="button"
         class="nav-toggle"
@@ -36,39 +40,48 @@
 
     <main class="page">
 
-      <section class="hero">
+      <section class="hero shadow-sm">
         <p class="eyebrow">UMKM Batang</p>
         <h1>Katalog Produk</h1>
-        <p>Daftar lengkap menu dan harga produk Kopi Kampung yang tersedia di kedai kami.</p>
+        <p class="mb-0">Daftar lengkap menu dan harga produk Kopi Kampung yang tersedia di kedai kami.</p>
       </section>
 
-      <!-- Section Katalog Produk Interaktif -->
       <section class="box" aria-labelledby="katalog-interaktif-title">
-        <h2 id="katalog-interaktif-title">Katalog Produk Interaktif</h2>
+        <h2 id="katalog-interaktif-title">
+          <i class="bi bi-funnel me-2" aria-hidden="true"></i>Katalog Produk Interaktif
+        </h2>
         <p>Gunakan filter kategori di bawah ini untuk menampilkan menu pilihan secara dinamis:</p>
 
-        <!-- Area Ringkasan Statistik Produk (E04) -->
-        <div id="ringkasan-katalog" class="ringkasan-katalog" aria-live="polite">
-          <div class="ringkasan-item">
-            <span class="ringkasan-label">Total Menu:</span>
-            <strong id="ringkasan-total">-</strong>
-          </div>
-          <div class="ringkasan-item">
-            <span class="ringkasan-label">Menu Unggulan:</span>
-            <strong id="ringkasan-unggulan">-</strong>
-          </div>
-          <div class="ringkasan-item">
-            <span class="ringkasan-label">Tersedia:</span>
-            <strong id="ringkasan-tersedia">-</strong>
-          </div>
-          <div class="ringkasan-item">
-            <span class="ringkasan-label">Habis:</span>
-            <strong id="ringkasan-habis">-</strong>
+        <div class="container px-0">
+          <div id="ringkasan-katalog" class="row g-3 mb-4" aria-live="polite">
+            <div class="col-6 col-md-3">
+              <div class="ringkasan-card p-3 border rounded-3 shadow-sm h-100 d-flex flex-column justify-content-between">
+                <span class="ringkasan-label">Total Menu:</span>
+                <strong id="ringkasan-total">-</strong>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="ringkasan-card p-3 border rounded-3 shadow-sm h-100 d-flex flex-column justify-content-between">
+                <span class="ringkasan-label">Menu Unggulan:</span>
+                <strong id="ringkasan-unggulan">-</strong>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="ringkasan-card p-3 border rounded-3 shadow-sm h-100 d-flex flex-column justify-content-between">
+                <span class="ringkasan-label">Tersedia:</span>
+                <strong id="ringkasan-tersedia">-</strong>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="ringkasan-card p-3 border rounded-3 shadow-sm h-100 d-flex flex-column justify-content-between">
+                <span class="ringkasan-label">Habis:</span>
+                <strong id="ringkasan-habis">-</strong>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- Tombol Filter Kategori -->
-        <div class="filter-container" role="group" aria-label="Filter Kategori Produk">
+        <div class="filter-container d-flex flex-wrap gap-2 mt-3 mb-2" role="group" aria-label="Filter Kategori Produk">
           <button type="button" class="btn-filter is-active" data-filter="semua">Semua</button>
           <button type="button" class="btn-filter" data-filter="Kopi Hitam">Kopi Hitam</button>
           <button type="button" class="btn-filter" data-filter="Cold Brew">Cold Brew</button>
@@ -76,24 +89,29 @@
           <button type="button" class="btn-filter" data-filter="Makanan">Makanan</button>
         </div>
 
-        
-        <p id="status-katalog" class="status-katalog" aria-live="polite">
+        <p id="status-katalog" class="status-katalog my-3" aria-live="polite">
           Menampilkan semua produk (4 produk)
         </p>
 
-        
-        <div id="produk-grid" class="products-grid"></div>
+        <div class="container px-0">
+          <div id="produk-grid" class="row g-3"></div>
+        </div>
       </section>
 
-      <!-- Section Produk Unggulan Rekomendasi (E04) -->
       <section class="box" aria-labelledby="unggulan-title">
-        <h2 id="unggulan-title">Menu Rekomendasi &amp; Produk Unggulan</h2>
+        <h2 id="unggulan-title">
+          <i class="bi bi-star-fill me-2 text-warning" aria-hidden="true"></i>Menu Rekomendasi &amp; Produk Unggulan
+        </h2>
         <p>Menu pilihan racikan barista Kopi Kampung yang paling diminati pelanggan:</p>
-        <div id="produk-unggulan" class="products-grid"></div>
+        <div class="container px-0">
+          <div id="produk-unggulan" class="row g-3"></div>
+        </div>
       </section>
 
       <section class="box" aria-labelledby="katalog-title">
-        <h2 id="katalog-title">Daftar Menu &amp; Harga</h2>
+        <h2 id="katalog-title">
+          <i class="bi bi-table me-2" aria-hidden="true"></i>Daftar Menu &amp; Harga
+        </h2>
 
         <div class="tabel-wrapper" role="region" aria-label="Tabel katalog, dapat digeser" tabindex="0">
           <table class="tabel-katalog">
@@ -134,7 +152,6 @@
                 <td><span class="badge badge-tersedia">Tersedia (9)</span></td>
               </tr>
 
-              <!-- Baris baru: Kopi Tubruk Tradisional -->
               <tr class="baris-baru">
                 <th scope="row">Kopi Tubruk Tradisional</th>
                 <td>Kopi Hitam</td>
@@ -151,10 +168,96 @@
         </p>
       </section>
 
+      <section class="box" aria-labelledby="faq-title">
+        <h2 id="faq-title">
+          <i class="bi bi-question-circle me-2" aria-hidden="true"></i>Pertanyaan Umum Seputar Menu (FAQ)
+        </h2>
+        <p class="mb-3">Informasi singkat mengenai penyeduhan, stok, dan pemesanan di Kopi Kampung:</p>
+
+        <div class="accordion accordion-kopi shadow-sm rounded" id="faqAccordion">
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="faqHeadingOne">
+              <button
+                class="accordion-button"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#faqCollapseOne"
+                aria-expanded="true"
+                aria-controls="faqCollapseOne"
+              >
+                Apakah biji kopi disangrai langsung di Batang?
+              </button>
+            </h3>
+            <div
+              id="faqCollapseOne"
+              class="accordion-collapse collapse show"
+              aria-labelledby="faqHeadingOne"
+              data-bs-parent="#faqAccordion"
+            >
+              <div class="accordion-body">
+                Ya, seluruh biji kopi robusta dan arabika pilihan kami dipetik oleh petani mitra di wilayah Batang dan disangrai dalam batch kecil setiap pekan untuk menjaga kesegaran aroma.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="faqHeadingTwo">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#faqCollapseTwo"
+                aria-expanded="false"
+                aria-controls="faqCollapseTwo"
+              >
+                Bagaimana cara memesan paket kopi botol atau acara?
+              </button>
+            </h3>
+            <div
+              id="faqCollapseTwo"
+              class="accordion-collapse collapse"
+              aria-labelledby="faqHeadingTwo"
+              data-bs-parent="#faqAccordion"
+            >
+              <div class="accordion-body">
+                Anda dapat mengisi formulir pemesanan di halaman <a href="kontak.html" class="fw-bold">Kontak</a> atau menghubungi WhatsApp resmi kedai minimal H-1 untuk pesanan dalam jumlah banyak.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header" id="faqHeadingThree">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#faqCollapseThree"
+                aria-expanded="false"
+                aria-controls="faqCollapseThree"
+              >
+                Berapa lama daya tahan Cold Brew Aren di kulkas?
+              </button>
+            </h3>
+            <div
+              id="faqCollapseThree"
+              class="accordion-collapse collapse"
+              aria-labelledby="faqHeadingThree"
+              data-bs-parent="#faqAccordion"
+            >
+              <div class="accordion-body">
+                Cold Brew Aren dalam kemasan botol tertutup rapat dapat bertahan hingga 5 hari di dalam lemari pendingin pada suhu 4°C tanpa bahan pengawet.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </main>
 
     <footer class="site-footer">
       <p>&copy; 2026 Kopi Kampung - UMKM Batang</p>
     </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   </body>
 </html>

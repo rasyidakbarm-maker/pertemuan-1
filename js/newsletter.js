@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", () => {
+﻿document.addEventListener("DOMContentLoaded", () => {
   const STORAGE_KEY = "kopi_kampung_preferensi_v1";
 
   const newsletterForm = document.querySelector("#newsletterForm");
@@ -10,7 +10,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const savedContent = document.querySelector("#savedPreferenceContent");
   const hapusBtn = document.querySelector("#hapusPreferensiBtn");
 
-  // Jika halaman tidak memuat form newsletter, hentikan dengan aman (Guard Clause)
   if (!newsletterForm) return;
 
   function simpanPreferensiKeStorage(data) {
@@ -61,7 +60,6 @@ document.addEventListener("DOMContentLoaded", () => {
       <small style="color: var(--color-text-muted);">Tersimpan pada: ${formattedWaktu}</small>
     `;
 
-    // Sinkronkan kembali kontrol form agar sesuai dengan data tersimpan
     if (emailInput) emailInput.value = data.email || "";
     if (kategoriSelect) kategoriSelect.value = data.kategoriMinat || "Semua Menu";
     if (promoCheckbox) promoCheckbox.checked = Boolean(data.terimaPromo);
@@ -70,19 +68,17 @@ document.addEventListener("DOMContentLoaded", () => {
   function hapusPreferensiDariStorage() {
     try {
       localStorage.removeItem(STORAGE_KEY);
-      console.info("[P12 localStorage] Preferensi berhasil dihapus.");
+      console.info("[localStorage] Preferensi berhasil dihapus.");
       return true;
     } catch (error) {
-      console.error("[P12 localStorage] Gagal menghapus preferensi:", error);
+      console.error("[localStorage] Gagal menghapus preferensi:", error);
       return false;
     }
   }
 
-  // 1. Inisialisasi: Baca preferensi yang sudah ada saat halaman dimuat
   const dataAwal = bacaPreferensiDariStorage();
   renderTampilanPreferensi(dataAwal);
 
-  // 2. Validasi realtime input email newsletter
   if (emailInput && emailError) {
     emailInput.addEventListener("input", () => {
       if (emailInput.getAttribute("aria-invalid") === "true") {
@@ -111,11 +107,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 3. Handler Submit Formulir Preferensi / Newsletter
   newsletterForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    // Validasi email menggunakan Constraint Validation API
     if (!emailInput.checkValidity()) {
       emailInput.classList.add("is-invalid");
       emailInput.setAttribute("aria-invalid", "true");
@@ -133,12 +127,10 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // Bersihkan error jika valid
     emailInput.classList.remove("is-invalid");
     emailInput.setAttribute("aria-invalid", "false");
     emailError.textContent = "";
 
-    // Bentuk objek data preferensi non-sensitif
     const dataPreferensi = {
       email: emailInput.value.trim(),
       kategoriMinat: kategoriSelect ? kategoriSelect.value : "Semua Menu",
@@ -146,7 +138,6 @@ document.addEventListener("DOMContentLoaded", () => {
       disimpanPada: new Date().toISOString()
     };
 
-    // Simpan ke localStorage dengan JSON.stringify
     const berhasil = simpanPreferensiKeStorage(dataPreferensi);
 
     if (berhasil) {
@@ -164,7 +155,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // 4. Handler Hapus Preferensi
   if (hapusBtn) {
     hapusBtn.addEventListener("click", () => {
       hapusPreferensiDariStorage();

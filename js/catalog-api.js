@@ -3,12 +3,10 @@ const DATA_URL = "data/products.json";
 let allProducts = [];
 let activeCategory = "semua";
 
-// Helper: Format angka ke mata uang Rupiah
 function formatRupiah(nilai) {
   return `Rp${nilai.toLocaleString("id-ID")}`;
 }
 
-// Helper: Status label ketersediaan stok
 function statusStok(stok) {
   if (stok <= 0) {
     return { label: "Habis", badgeClass: "badge-habis" };
@@ -19,8 +17,10 @@ function statusStok(stok) {
   }
 }
 
-// Helper: Komponen UI State Loading
 function createLoadingState() {
+  const col = document.createElement("div");
+  col.className = "col-12";
+
   const loadingBox = document.createElement("div");
   loadingBox.classList.add("catalog-loading");
   loadingBox.setAttribute("role", "status");
@@ -33,11 +33,14 @@ function createLoadingState() {
   text.textContent = "Memuat katalog produk Kopi Kampung...";
 
   loadingBox.append(spinner, text);
-  return loadingBox;
+  col.append(loadingBox);
+  return col;
 }
 
-// Helper: Komponen UI State Kosong (Empty State)
 function createEmptyState(kategori) {
+  const col = document.createElement("div");
+  col.className = "col-12";
+
   const emptyBox = document.createElement("div");
   emptyBox.classList.add("empty-state");
   emptyBox.setAttribute("role", "status");
@@ -57,11 +60,14 @@ function createEmptyState(kategori) {
   }
 
   emptyBox.append(title, desc);
-  return emptyBox;
+  col.append(emptyBox);
+  return col;
 }
 
-// Helper: Komponen UI State Error (Error State) dengan tombol Retry
 function createErrorState(pesan, onRetry) {
+  const col = document.createElement("div");
+  col.className = "col-12";
+
   const errorBox = document.createElement("div");
   errorBox.classList.add("catalog-error");
   errorBox.setAttribute("role", "alert");
@@ -77,7 +83,7 @@ function createErrorState(pesan, onRetry) {
 
   const btnRetry = document.createElement("button");
   btnRetry.type = "button";
-  btnRetry.classList.add("btn-retry");
+  btnRetry.classList.add("btn", "btn-primary", "btn-retry");
   btnRetry.textContent = "Coba Lagi";
   btnRetry.addEventListener("click", () => {
     if (typeof onRetry === "function") {
@@ -86,16 +92,18 @@ function createErrorState(pesan, onRetry) {
   });
 
   errorBox.append(title, desc, btnRetry);
-  return errorBox;
+  col.append(errorBox);
+  return col;
 }
 
-// Helper: Pembuatan kartu produk DOM
 function createProductCard(produk) {
+  const col = document.createElement("div");
+  col.className = "col-12 col-sm-6 col-md-4";
+
   const card = document.createElement("article");
-  card.classList.add("product-card");
+  card.className = "card h-100 shadow-sm product-card";
   card.dataset.id = String(produk.id);
 
-  // Gambar produk (jika tersedia di JSON)
   if (produk.gambar) {
     const imgWrapper = document.createElement("div");
     imgWrapper.classList.add("product-card-image");
@@ -103,6 +111,7 @@ function createProductCard(produk) {
     const img = document.createElement("img");
     img.src = produk.gambar;
     img.alt = `Foto ${produk.nama}`;
+    img.className = "card-img-top";
     img.loading = "lazy";
     img.width = 300;
     img.height = 180;
@@ -111,17 +120,19 @@ function createProductCard(produk) {
     card.append(imgWrapper);
   }
 
-  // Header kartu
+  const cardBody = document.createElement("div");
+  cardBody.className = "card-body d-flex flex-column p-3";
+
   const header = document.createElement("div");
-  header.classList.add("product-card-header");
+  header.className = "product-card-header d-flex justify-content-between align-items-start gap-2 mb-2";
 
   const titleGroup = document.createElement("div");
   const cat = document.createElement("span");
-  cat.classList.add("product-card-category");
+  cat.className = "product-card-category d-block";
   cat.textContent = produk.kategori;
 
   const title = document.createElement("h3");
-  title.classList.add("product-card-title");
+  title.className = "card-title h5 mb-0 product-card-title";
   title.textContent = produk.nama;
 
   titleGroup.append(cat, title);
@@ -134,17 +145,17 @@ function createProductCard(produk) {
     header.append(badgeUnggulan);
   }
 
-  // Deskripsi produk
   const desc = document.createElement("p");
-  desc.classList.add("product-card-desc");
+  desc.className = "card-text product-card-desc mb-0";
   desc.textContent = produk.deskripsi;
 
-  // Footer kartu (harga & stok)
+  cardBody.append(header, desc);
+
   const footer = document.createElement("div");
-  footer.classList.add("product-card-footer");
+  footer.className = "card-footer bg-transparent border-top d-flex justify-content-between align-items-center gap-2 px-3 py-2 product-card-footer";
 
   const price = document.createElement("p");
-  price.classList.add("product-card-price");
+  price.className = "product-card-price mb-0";
   price.textContent = formatRupiah(produk.harga);
 
   const status = statusStok(produk.stok);
@@ -154,23 +165,20 @@ function createProductCard(produk) {
 
   footer.append(price, badgeStok);
 
-  // Susun elemen kartu
-  card.append(header, desc, footer);
-  return card;
+  card.append(cardBody, footer);
+  col.append(card);
+  return col;
 }
 
-// Function Utama: Render produk ke DOM (Success State & Empty State)
 function renderProducts(itemsToRender, kategori = activeCategory) {
   const grid = document.querySelector("#produk-grid");
   const statusEl = document.querySelector("#status-katalog");
   if (!grid) return;
 
-  // Filter berdasarkan kategori yang dipilih
   const filtered = kategori === "semua"
     ? itemsToRender
     : itemsToRender.filter((p) => p.kategori.toLowerCase() === kategori.toLowerCase());
 
-  // Perbarui status informatif
   if (statusEl) {
     if (filtered.length === 0 && (!kategori || kategori.toLowerCase() === "semua")) {
       statusEl.textContent = "Tidak ada produk yang tersedia (0 produk)";
@@ -181,18 +189,15 @@ function renderProducts(itemsToRender, kategori = activeCategory) {
     }
   }
 
-  // Tampilkan Empty State jika hasil filter 0 item
   if (filtered.length === 0) {
     grid.replaceChildren(createEmptyState(kategori));
     return;
   }
 
-  // Success State: Render kartu produk
   const cards = filtered.map(createProductCard);
   grid.replaceChildren(...cards);
 }
 
-// Function: Render Ringkasan Statistik Produk (E04)
 function renderRingkasan(products) {
   const elTotal = document.querySelector("#ringkasan-total");
   const elUnggulan = document.querySelector("#ringkasan-unggulan");
@@ -212,7 +217,6 @@ function renderRingkasan(products) {
   if (elHabis) elHabis.textContent = `${habis} Menu`;
 }
 
-// Function: Render Section Produk Unggulan (E04)
 function renderProdukUnggulan(products) {
   const container = document.querySelector("#produk-unggulan");
   if (!container) return;
@@ -222,7 +226,6 @@ function renderProdukUnggulan(products) {
   container.replaceChildren(...cards);
 }
 
-// Function: Render Tabel Dinamis dari Hasil Fetch (E04)
 function renderKatalogTable(products) {
   const tbody = document.querySelector("#tabel-produk-body");
   if (!tbody) return;
@@ -250,12 +253,10 @@ function renderKatalogTable(products) {
   tbody.innerHTML = rows;
 }
 
-// Function Utama: Load products secara asinkron dari JSON via Fetch API
 async function loadProducts(url = DATA_URL) {
   const grid = document.querySelector("#produk-grid");
   const statusEl = document.querySelector("#status-katalog");
 
-  // 1. Tampilkan Loading State
   if (grid) {
     grid.replaceChildren(createLoadingState());
   }
@@ -264,22 +265,18 @@ async function loadProducts(url = DATA_URL) {
   }
 
   try {
-    // 2. Kirim request Fetch
     const response = await fetch(url);
 
-    // 3. Validasi status respons HTTP (response.ok dan response.status)
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}: ${response.statusText || "Gagal mengambil data katalog"}`);
     }
 
-    // 4. Parse respons JSON secara asinkron
     const data = await response.json();
 
     if (!Array.isArray(data)) {
       throw new Error("Format JSON tidak valid: diharapkan array objek produk.");
     }
 
-    // 5. Simpan dan render data produk (Success State, Ringkasan, Unggulan, Tabel)
     allProducts = data;
     renderRingkasan(allProducts);
     renderProdukUnggulan(allProducts);
@@ -288,7 +285,6 @@ async function loadProducts(url = DATA_URL) {
     console.info(`[P13 Fetch API] Berhasil memuat ${allProducts.length} produk dari "${url}".`);
     return allProducts;
   } catch (error) {
-    // 6. Tangani kegagalan (Error State)
     console.error("[P13 Fetch API] Error saat memuat produk:", error.message);
     if (grid) {
       grid.replaceChildren(createErrorState(error.message, () => loadProducts(url)));
@@ -300,7 +296,6 @@ async function loadProducts(url = DATA_URL) {
   }
 }
 
-// Inisialisasi Filter Kategori
 function initCategoryFilter() {
   const filterButtons = document.querySelectorAll(".btn-filter");
   if (filterButtons.length === 0) return;
@@ -313,13 +308,11 @@ function initCategoryFilter() {
       filterButtons.forEach((b) => b.classList.remove("is-active"));
       event.currentTarget.classList.add("is-active");
 
-      // Render data tersimpan sesuai filter kategori
       renderProducts(allProducts, activeCategory);
     });
   });
 }
 
-// Inisialisasi Navigasi Hamburger Responsif
 function initNavToggle() {
   const toggleBtn = document.querySelector(".nav-toggle");
   const navMenu = document.querySelector("#nav-menu");
@@ -342,12 +335,10 @@ function initNavToggle() {
   });
 }
 
-// Inisialisasi saat modul dimuat
 document.addEventListener("DOMContentLoaded", () => {
   initNavToggle();
   initCategoryFilter();
   loadProducts();
 });
 
-// Ekspor fungsi agar dapat diuji atau diimpor di modul lain
 export { loadProducts, renderProducts, renderRingkasan, renderProdukUnggulan, renderKatalogTable, DATA_URL };

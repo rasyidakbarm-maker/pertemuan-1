@@ -5,12 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Kopi Kampung - UMKM kopi lokal khas Batang, Jawa Tengah. Menikmati cita rasa kopi nusantara berkualitas." />
     <title>Kopi Kampung - Website UMKM</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
     <link rel="stylesheet" href="css/style.css" />
   </head>
 
   <body>
     <header class="site-header">
-      <a href="index.html" class="brand">Kopi Kampung</a>
+      <a href="index.html" class="brand">
+        <i class="bi bi-cup-hot-fill me-1" aria-hidden="true"></i>Kopi Kampung
+      </a>
       <button
         type="button"
         class="nav-toggle"
@@ -35,18 +39,18 @@
 
     <main class="page">
 
-      <section class="hero hero-grid">
+      <section class="hero hero-grid shadow-sm">
         <div class="hero-content">
           <p class="eyebrow">UMKM Batang</p>
           <h1>Kopi Kampung</h1>
-          <p>
+          <p class="mb-0">
             Kopi Pilihan Dengan Cita Rasa Yang Khas Dari Kampung.
           </p>
         </div>
 
         <div class="hero-action">
-          <button id="promoButton" type="button" aria-live="polite">
-            Lihat promo hari ini
+          <button id="promoButton" type="button" class="btn btn-primary rounded-pill fw-bold" aria-live="polite">
+            <i class="bi bi-stars me-1" aria-hidden="true"></i>Lihat promo hari ini
           </button>
         </div>
       </section>
@@ -72,25 +76,117 @@
         </div>
       </section>
 
-      <section class="box" aria-labelledby="jam-buka-title">
-        <h2 id="jam-buka-title">Jam Buka</h2>
+      <section class="box" aria-labelledby="testimoni-title">
+        <h2 id="testimoni-title">
+          <i class="bi bi-chat-quote-fill me-2" aria-hidden="true"></i>Kata Pelanggan Kami
+        </h2>
+        <p class="mb-3">Pengalaman penikmat kopi lokal setelah mencicipi racikan Kopi Kampung:</p>
 
-        <ul class="schedule">
-          <li>
-            <span class="day">Senin - Jumat</span>
-            <span class="time">09.00 - 22.00 WIB</span>
-          </li>
-          <li>
-            <span class="day">Sabtu - Minggu</span>
-            <span class="time">10.00 - 23.00 WIB</span>
-          </li>
-        </ul>
+        <div class="container px-0">
+          <div class="row g-3">
+            <div class="col-12 col-md-4">
+              <article class="card h-100 shadow-sm border testimonial-card">
+                <div class="card-body d-flex flex-column p-3">
+                  <div class="text-warning mb-2" aria-label="Rating 5 dari 5 bintang">
+                    <i class="bi bi-star-fill" aria-hidden="true"></i>
+                    <i class="bi bi-star-fill" aria-hidden="true"></i>
+                    <i class="bi bi-star-fill" aria-hidden="true"></i>
+                    <i class="bi bi-star-fill" aria-hidden="true"></i>
+                    <i class="bi bi-star-fill" aria-hidden="true"></i>
+                  </div>
+                  <h3 class="card-title h6 mb-2">Cold Brew Aren Favorit</h3>
+                  <p class="card-text small mb-3">
+                    "Manis gula arennya terasa alami dan kopi seduh dinginnya tidak bikin perih di lambung."
+                  </p>
+                  <footer class="mt-auto pt-2 border-top d-flex align-items-center gap-2 small text-muted">
+                    <i class="bi bi-person-circle" aria-hidden="true"></i>
+                    <span>Bima — Batang</span>
+                  </footer>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <article class="card h-100 shadow-sm border testimonial-card">
+                <div class="card-body d-flex flex-column p-3">
+                  <div class="text-warning mb-2" aria-label="Rating 5 dari 5 bintang">
+                    <i class="bi bi-star-fill" aria-hidden="true"></i>
+                    <i class="bi bi-star-fill" aria-hidden="true"></i>
+                    <i class="bi bi-star-fill" aria-hidden="true"></i>
+                    <i class="bi bi-star-fill" aria-hidden="true"></i>
+                    <i class="bi bi-star-fill" aria-hidden="true"></i>
+                  </div>
+                  <h3 class="card-title h6 mb-2">Aroma Tubruk Autentik</h3>
+                  <p class="card-text small mb-3">
+                    "Kopi tubruknya wangi sekali, serasa minum kopi racikan kampung halaman di pagi hari."
+                  </p>
+                  <footer class="mt-auto pt-2 border-top d-flex align-items-center gap-2 small text-muted">
+                    <i class="bi bi-person-circle" aria-hidden="true"></i>
+                    <span>Sari — Pekalongan</span>
+                  </footer>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <article class="card h-100 shadow-sm border testimonial-card">
+                <div class="card-body d-flex flex-column p-3">
+                  <div class="text-warning mb-2" aria-label="Rating 5 dari 5 bintang">
+                    <i class="bi bi-star-fill" aria-hidden="true"></i>
+                    <i class="bi bi-star-fill" aria-hidden="true"></i>
+                    <i class="bi bi-star-fill" aria-hidden="true"></i>
+                    <i class="bi bi-star-fill" aria-hidden="true"></i>
+                    <i class="bi bi-star-half" aria-hidden="true"></i>
+                  </div>
+                  <h3 class="card-title h6 mb-2">Kopi Susu Creamy &amp; Pas</h3>
+                  <p class="card-text small mb-3">
+                    "Harganya ramah di kantong mahasiswa, tapi kualitas rasa espresonya berani bersaing."
+                  </p>
+                  <footer class="mt-auto pt-2 border-top d-flex align-items-center gap-2 small text-muted">
+                    <i class="bi bi-person-circle" aria-hidden="true"></i>
+                    <span>Raka — Kendal</span>
+                  </footer>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <section class="box" aria-labelledby="lokasi-title">
-        <h2 id="lokasi-title">Lokasi</h2>
-        <p>Batang, Jawa Tengah</p>
-      </section>
+      <div class="container px-0 mt-4">
+        <div class="row g-3">
+          <div class="col-12 col-md-6">
+            <section class="box h-100 mt-0" aria-labelledby="jam-buka-title">
+              <h2 id="jam-buka-title">
+                <i class="bi bi-clock me-2" aria-hidden="true"></i>Jam Buka
+              </h2>
+
+              <ul class="schedule">
+                <li>
+                  <span class="day">Senin - Jumat</span>
+                  <span class="time">09.00 - 22.00 WIB</span>
+                </li>
+                <li>
+                  <span class="day">Sabtu - Minggu</span>
+                  <span class="time">10.00 - 23.00 WIB</span>
+                </li>
+              </ul>
+            </section>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <section class="box h-100 mt-0" aria-labelledby="lokasi-title">
+              <h2 id="lokasi-title">
+                <i class="bi bi-geo-alt-fill me-2" aria-hidden="true"></i>Lokasi
+              </h2>
+              <p class="mb-2">Batang, Jawa Tengah</p>
+              <p class="small text-muted mb-0">
+                Melayani minum di tempat, bawa pulang, dan pemesanan paket botol area Batang &amp; sekitarnya.
+              </p>
+            </section>
+          </div>
+        </div>
+      </div>
 
       <section id="kontak" class="box" aria-labelledby="kontak-title">
         <h2 id="kontak-title">Kontak Singkat</h2>
@@ -99,16 +195,20 @@
         </p>
         <ul class="contact-list">
           <li>
+            <i class="bi bi-geo-alt-fill me-2" aria-hidden="true"></i>
             <strong>Alamat:</strong> Batang, Jawa Tengah
           </li>
           <li>
+            <i class="bi bi-clock me-2" aria-hidden="true"></i>
             <strong>Jam Layanan:</strong> Senin - Jumat 09.00 - 22.00 WIB, Sabtu - Minggu 10.00 - 23.00 WIB
           </li>
           <li>
+            <i class="bi bi-whatsapp me-2" aria-hidden="true"></i>
             <strong>WhatsApp:</strong>
             <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer">Hubungi WhatsApp Kopi Kampung</a>
           </li>
           <li>
+            <i class="bi bi-envelope-fill me-2" aria-hidden="true"></i>
             <strong>Email:</strong>
             <a href="mailto:kontak@kopikampung.com">Kirim Email ke Kopi Kampung</a>
           </li>
@@ -123,5 +223,6 @@
 
     <script src="js/script.js" defer></script>
     <script src="js/app.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   </body>
 </html>
