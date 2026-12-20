@@ -51,12 +51,16 @@ document.addEventListener("DOMContentLoaded", () => {
     if (savedPref.paket && document.querySelector("#paket")) {
       document.querySelector("#paket").value = savedPref.paket;
     }
-    if (savedPref.topik) {
-      const radioTopik = document.querySelector(`input[name='topik'][value='${savedPref.topik}']`);
+    if (typeof savedPref.topik === "string") {
+      const radioTopik = Array.from(document.querySelectorAll("input[name='topik']")).find(
+        (r) => r.value === savedPref.topik
+      );
       if (radioTopik) radioTopik.checked = true;
     }
-    if (savedPref.waktuKontak) {
-      const radioWaktu = document.querySelector(`input[name='waktuKontak'][value='${savedPref.waktuKontak}']`);
+    if (typeof savedPref.waktuKontak === "string") {
+      const radioWaktu = Array.from(document.querySelectorAll("input[name='waktuKontak']")).find(
+        (r) => r.value === savedPref.waktuKontak
+      );
       if (radioWaktu) radioWaktu.checked = true;
     }
   }

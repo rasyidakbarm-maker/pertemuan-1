@@ -16,24 +16,27 @@
     try {
       const serialized = JSON.stringify(data);
       localStorage.setItem(STORAGE_KEY, serialized);
-      console.info("[SlocalStorage] Berhasil menyimpan preferensi:", data);
+      console.info("[localStorage] Berhasil menyimpan preferensi:", data);
       return true;
     } catch (error) {
-      console.error("[localStorage] Gagal menyimpan preferensi ke localStorage:", error);
+      console.warn("[localStorage] Gagal menyimpan preferensi ke localStorage:", error);
       return false;
     }
   }
-  
+
   function bacaPreferensiDariStorage() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return null;
 
       const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object" || typeof parsed.email !== "string") {
+        return null;
+      }
       console.info("[P12 localStorage] Berhasil membaca preferensi tersimpan:", parsed);
       return parsed;
     } catch (error) {
-      console.error("[localStorage] Terjadi kesalahan saat membaca/mem-parsing JSON:", error);
+      console.warn("[localStorage] Data preferensi pada localStorage tidak valid:", error);
       return null;
     }
   }
@@ -53,12 +56,25 @@
         })
       : "-";
 
-    savedContent.innerHTML = `
-      <strong>Email:</strong> ${data.email}<br />
-      <strong>Minat Menu:</strong> ${data.kategoriMinat}<br />
-      <strong>Langganan Promo:</strong> ${data.terimaPromo ? "Ya (Aktif)" : "Tidak"}<br />
-      <small style="color: var(--color-text-muted);">Tersimpan pada: ${formattedWaktu}</small>
-    `;
+    const fragment = document.createDocumentFragment();
+    const lines = [
+      ["Email:", data.email],
+      ["Minat Menu:", data.kategoriMinat || "Semua Menu"],
+      ["Langganan Promo:", data.terimaPromo ? "Ya (Aktif)" : "Tidak"]
+    ];
+
+    lines.forEach(([label, val]) => {
+      const strong = document.createElement("strong");
+      strong.textContent = label;
+      fragment.append(strong, document.createTextNode(` ${val}`), document.createElement("br"));
+    });
+
+    const small = document.createElement("small");
+    small.style.color = "var(--color-text-muted)";
+    small.textContent = `Tersimpan pada: ${formattedWaktu}`;
+    fragment.append(small);
+
+    savedContent.replaceChildren(fragment);
 
     if (emailInput) emailInput.value = data.email || "";
     if (kategoriSelect) kategoriSelect.value = data.kategoriMinat || "Semua Menu";
@@ -71,7 +87,7 @@
       console.info("[localStorage] Preferensi berhasil dihapus.");
       return true;
     } catch (error) {
-      console.error("[localStorage] Gagal menghapus preferensi:", error);
+      console.warn("[localStorage] Gagal menghapus preferensi:", error);
       return false;
     }
   }
@@ -81,8 +97,9 @@
 
   if (emailInput && emailError) {
     emailInput.addEventListener("input", () => {
+      emailInput.setCustomValidity("");
       if (emailInput.getAttribute("aria-invalid") === "true") {
-        if (emailInput.checkValidity()) {
+        if (emailInput.checkValidity() && emailInput.value.trim().length > 0) {
           emailError.textContent = "";
           emailInput.classList.remove("is-invalid");
           emailInput.setAttribute("aria-invalid", "false");
@@ -91,6 +108,8 @@
     });
 
     emailInput.addEventListener("blur", () => {
+      emailInput.value = emailInput.value.trim();
+      emailInput.setCustomValidity("");
       if (!emailInput.checkValidity()) {
         emailInput.classList.add("is-invalid");
         emailInput.setAttribute("aria-invalid", "true");
@@ -109,6 +128,9 @@
 
   newsletterForm.addEventListener("submit", (event) => {
     event.preventDefault();
+
+    emailInput.value = emailInput.value.trim();
+    emailInput.setCustomValidity("");
 
     if (!emailInput.checkValidity()) {
       emailInput.classList.add("is-invalid");
